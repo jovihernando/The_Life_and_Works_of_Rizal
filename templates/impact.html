@@ -1,0 +1,25 @@
+{% extends "base.html" %} {% block title %}Impact &amp; Reception{% endblock %}
+{% block content %}
+<section class="card">
+  <p class="eyebrow">Political &amp; Cultural Reception</p>
+  <h1>Impact &amp; Reception Module</h1>
+  <p>
+    How <em>Noli Me Tángere</em> and <em>El Filibusterismo</em> were received by
+    the Spanish colonial establishment versus the Filipino Propaganda Movement.
+  </p>
+</section>
+
+<section class="grid-2">
+  {% for grp in reception_groups %}
+  <article class="card">
+    <span class="badge">{{ grp.stance }}</span>
+    <h2>{{ grp.group }}</h2>
+    <ul class="clean-list">
+      {% for pt in grp.points %}
+      <li>{{ pt }}</li>
+      {% endfor %}
+    </ul>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

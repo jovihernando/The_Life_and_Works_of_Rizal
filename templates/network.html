@@ -1,0 +1,178 @@
+{% extends "base.html" %} {% block title %}Transnational Network{% endblock %}
+{% block content %}
+<section class="card">
+  <p class="eyebrow">Historical Coverage • Global Footprint</p>
+  <h1>José Rizal's Writing, Printing, and Distribution Networks</h1>
+  <p>
+    <em>Noli Me Tángere</em> and <em>El Filibusterismo</em> depended on an
+    international network of writing hubs, printing presses, financial
+    supporters, and distribution routes across Europe and Asia despite financial
+    hardship and colonial censorship.
+  </p>
+
+  <div class="network-diagram-wrap">
+    <svg
+      viewBox="0 0 840 310"
+      class="network-svg"
+      role="img"
+      aria-label="Transnational network diagram of Noli and El Fili"
+    >
+      <line x1="135" y1="75" x2="320" y2="65" class="edge" />
+      <line x1="135" y1="75" x2="320" y2="165" class="edge" />
+      <line x1="320" y1="65" x2="520" y2="65" class="edge" />
+      <line x1="320" y1="165" x2="520" y2="165" class="edge" />
+      <line x1="520" y1="65" x2="720" y2="120" class="edge" />
+      <line x1="520" y1="165" x2="720" y2="120" class="edge" />
+      <line x1="720" y1="120" x2="720" y2="235" class="edge edge-dashed" />
+
+      <g class="node-group" onclick="selectStage(0)">
+        <rect x="20" y="40" width="230" height="72" rx="8" class="node-box" />
+        <text x="135" y="68" text-anchor="middle" class="node-title">
+          1. Writing &amp; Research
+        </text>
+        <text x="135" y="90" text-anchor="middle" class="node-sub">
+          Madrid, Paris, Wilhelmsfeld, Brussels
+        </text>
+      </g>
+
+      <g class="node-group" onclick="selectStage(1)">
+        <rect x="255" y="30" width="130" height="70" rx="8" class="node-box" />
+        <text x="320" y="58" text-anchor="middle" class="node-title">
+          Berlin (1887)
+        </text>
+        <text x="320" y="78" text-anchor="middle" class="node-sub">
+          Noli Press
+        </text>
+      </g>
+      <g class="node-group" onclick="selectStage(1)">
+        <rect x="255" y="130" width="130" height="70" rx="8" class="node-box" />
+        <text x="320" y="158" text-anchor="middle" class="node-title">
+          Ghent (1891)
+        </text>
+        <text x="320" y="178" text-anchor="middle" class="node-sub">
+          El Fili Press
+        </text>
+      </g>
+
+      <g class="node-group" onclick="selectStage(1)">
+        <rect
+          x="440"
+          y="30"
+          width="160"
+          height="70"
+          rx="8"
+          class="node-box node-accent"
+        />
+        <text x="520" y="58" text-anchor="middle" class="node-title">
+          Máximo Viola
+        </text>
+        <text x="520" y="78" text-anchor="middle" class="node-sub">
+          Noli Financial Support
+        </text>
+      </g>
+      <g class="node-group" onclick="selectStage(1)">
+        <rect
+          x="440"
+          y="130"
+          width="160"
+          height="70"
+          rx="8"
+          class="node-box node-accent"
+        />
+        <text x="520" y="158" text-anchor="middle" class="node-title">
+          Valentin Ventura
+        </text>
+        <text x="520" y="178" text-anchor="middle" class="node-sub">
+          El Fili Financial Support
+        </text>
+      </g>
+
+      <g class="node-group" onclick="selectStage(2)">
+        <rect x="625" y="85" width="190" height="70" rx="8" class="node-box" />
+        <text x="720" y="113" text-anchor="middle" class="node-title">
+          HK &amp; Singapore
+        </text>
+        <text x="720" y="133" text-anchor="middle" class="node-sub">
+          Basa Couriers &amp; Cargo
+        </text>
+      </g>
+      <g class="node-group" onclick="selectStage(2)">
+        <rect x="625" y="200" width="190" height="65" rx="8" class="node-box" />
+        <text x="720" y="227" text-anchor="middle" class="node-title">
+          Manila Harbor &amp; Shops
+        </text>
+        <text x="720" y="247" text-anchor="middle" class="node-sub">
+          Covert Entry &amp; Disguised Cover
+        </text>
+      </g>
+    </svg>
+  </div>
+
+  <div id="node-inspector" class="inspector-box">
+    <span class="badge" id="inspector-novel">{{ locations[0].novel }}</span>
+    <h2 id="inspector-stage">{{ locations[0].stage }}</h2>
+    <p>
+      <strong>Locations &amp; Institutions:</strong>
+      <span id="inspector-places">{{ locations[0].places }}</span>
+    </p>
+    <p id="inspector-details">{{ locations[0].details }}</p>
+  </div>
+</section>
+
+<section class="grid-2">
+  {% for loc in locations %}
+  <article class="card">
+    <span class="badge">{{ loc.novel }}</span>
+    <h3>{{ loc.stage }}</h3>
+    <p><strong>Key Sites / Focus:</strong> {{ loc.places }}</p>
+    <p>{{ loc.details }}</p>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="grid-2">
+  <article class="card">
+    <h2><em>Noli Me Tángere</em> — Origins &amp; Proofing</h2>
+    <ul class="clean-list">
+      <li>
+        <strong>Biblical &amp; Medical Meaning:</strong> Originating from John
+        20:17, the title also referred in Rizal's time to painful facial/eyelid
+        lesions irritated by touch.
+      </li>
+      <li>
+        <strong>Wilhelmsfeld &amp; Berlin:</strong> Rizal lodged in Wilhelmsfeld
+        to make corrections before final revisions and proofing in Berlin during
+        the winter of 1886, ahead of 1887 printing with Máximo Viola's support.
+      </li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2><em>El Filibusterismo</em> — Meaning &amp; Completion</h2>
+    <ul class="clean-list">
+      <li>
+        <strong>Title &amp; Theme:</strong> Known as <em>The Subversive</em> or
+        <em>The Reign of Greed</em>, printed in Ghent (1891) via F. Meyer-Van
+        Loo Press with Valentin Ventura's support.
+      </li>
+      <li>
+        <strong>Completion Notes:</strong> One account places completion in
+        Biarritz on March 29, 1891, while another places the finish in Brussels
+        in April 1891.
+      </li>
+    </ul>
+  </article>
+</section>
+
+<script>
+  const stages = {{ locations | tojson }};
+  function selectStage(index) {
+    const item = stages[index];
+    if (!item) return;
+    document.getElementById("inspector-novel").textContent = item.novel;
+    document.getElementById("inspector-stage").textContent = item.stage;
+    document.getElementById("inspector-places").textContent = item.places;
+    document.getElementById("inspector-details").textContent = item.details;
+  }
+</script>
+{% endblock %}

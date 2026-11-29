@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      {% block title %}The Life and Works of Rizal{% endblock %} | Transnational
+      Portal
+    </title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="{{ url_for('index') }}" class="brand">
+          <span class="brand-title">The Life and Works of Rizal</span>
+          <span class="brand-sub">Noli Me Tangere | El Filibusterismo</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a
+            href="{{ url_for('index') }}"
+            class="{% if active_page == 'index' %}active{% endif %}"
+            >Home</a
+          >
+          <a
+            href="{{ url_for('network') }}"
+            class="{% if active_page == 'network' %}active{% endif %}"
+            >Network Map</a
+          >
+          <a
+            href="{{ url_for('censorship') }}"
+            class="{% if active_page == 'censorship' %}active{% endif %}"
+            >Censorship &amp; Smuggling</a
+          >
+          <a
+            href="{{ url_for('archive') }}"
+            class="{% if active_page == 'archive' %}active{% endif %}"
+            >Primary Archive</a
+          >
+          <a
+            href="{{ url_for('impact') }}"
+            class="{% if active_page == 'impact' %}active{% endif %}"
+            >Impact &amp; Reception</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner footer-center">
+        <p>
+          The Transnational Creation &amp; Distribution of
+          <em>Noli Me Tángere</em> and <em>El Filibusterismo</em>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+{% extends "base.html" %} {% block title %}Censorship &amp; Smuggling{% endblock
+%} {% block content %}
+<section class="card">
+  <p class="eyebrow">Censorship Board, Contraband &amp; Distribution</p>
+  <h1>Colonial Censorship &amp; Smuggling</h1>
+  <p>
+    How Spanish colonial authorities reviewed and restricted the novels
+    alongside the covert shipping and circulation routes used to reach readers.
+  </p>
+</section>
+
+{% for item in cases %}
+<section class="card">
+  <span class="badge">{{ item.authority }}</span>
+  <h2>{{ item.title }}</h2>
+  <div class="grid-2">
+    <div class="info-box warning-box">
+      <h3>Official Oversight &amp; Restrictions</h3>
+      <p>{{ item.summary }}</p>
+    </div>
+    <div class="info-box strategy-box">
+      <h3>Circulation &amp; Counter-Measures</h3>
+      <p>{{ item.counter_strategy }}</p>
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<section class="card">
+  <h2>Smuggling Routes &amp; Censorship Note</h2>
+  <ul class="clean-list">
+    <li>
+      <strong>Berlin to Hong Kong &amp; Manila (Noli):</strong> José Maria Basa
+      in Hong Kong passed a courier three sacks of 50 copies each to sneak into
+      Manila harbor, and accounts also note a Manila bookshop selling copies
+      with a changed cover to avoid notice.
+    </li>
+    <li>
+      <strong>Ghent to Hong Kong &amp; Manila (El Fili):</strong> Rizal sent two
+      copies to Hong Kong right after printing, while boxed first-edition
+      shipments to Hong Kong saw almost all boxes confiscated.
+    </li>
+    <li>
+      <strong>Censorship Commission &amp; Enforcement Note:</strong> The
+      <em>Comisión Permanente de Censura</em> (established 1856) reviewed the
+      <em>Noli</em> following Terrero's referral and Fr. Salvador Font's report;
+      the censorship commission recommended a ban, while sources differ on
+      formal enforcement.
+    </li>
+  </ul>
+</section>
+{% endblock %}

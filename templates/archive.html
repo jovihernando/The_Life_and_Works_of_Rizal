@@ -1,0 +1,25 @@
+{% extends "base.html" %} {% block title %}Primary Source Archive{% endblock %}
+{% block content %}
+<section class="card">
+  <p class="eyebrow">Documents, Letters &amp; Publication Records</p>
+  <h1>Primary Source Digital Archive</h1>
+  <p>
+    Key historical records and research notes covering the titles, writing and
+    proofing locations, financial rescue by patrons, smuggling routes, and
+    censorship review.
+  </p>
+</section>
+
+<section class="archive-list">
+  {% for src in sources %}
+  <article class="card">
+    <div class="card-meta">
+      <span class="badge">{{ src.category }}</span>
+      <span class="muted">{{ src.period }}</span>
+    </div>
+    <h2>{{ src.title }}</h2>
+    <p>{{ src.summary }}</p>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

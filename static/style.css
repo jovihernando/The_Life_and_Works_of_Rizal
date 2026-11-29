@@ -1,0 +1,264 @@
+:root {
+  --bg: #f4f1ea;
+  --surface: #ffffff;
+  --surface-alt: #faf8f4;
+  --ink: #1b2430;
+  --muted: #5a6577;
+  --navy: #142c47;
+  --accent: #8c2d19;
+  --teal: #1b6b63;
+  --border: #dfd9cd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.site-header {
+  background-color: var(--navy);
+  color: #fff;
+  padding: 16px 0;
+  border-bottom: 4px solid var(--accent);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  text-decoration: none;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.brand-sub {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nav-links a {
+  color: #e2e8f0;
+  text-decoration: none;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background-color: var(--accent);
+  color: #fff;
+}
+
+.main-content {
+  padding: 32px 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 8px rgba(20, 44, 71, 0.05);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.module-tile {
+  display: block;
+  text-decoration: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  color: var(--ink);
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.module-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.badge {
+  display: inline-block;
+  background: #efe6dc;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.network-diagram-wrap {
+  margin: 18px 0;
+  overflow-x: auto;
+}
+
+.network-svg {
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.edge {
+  stroke: #8b9bb0;
+  stroke-width: 2;
+}
+
+.edge-dashed {
+  stroke-dasharray: 6 5;
+  stroke: var(--accent);
+}
+
+.node-group {
+  cursor: pointer;
+}
+
+.node-box {
+  fill: #ffffff;
+  stroke: var(--navy);
+  stroke-width: 2;
+}
+
+.node-accent {
+  fill: #fdf5ef;
+  stroke: var(--accent);
+}
+
+.node-title {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--navy);
+}
+
+.node-sub {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.inspector-box {
+  background: var(--surface-alt);
+  border-left: 4px solid var(--teal);
+  padding: 16px 20px;
+  border-radius: 6px;
+}
+
+.info-box {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.warning-box {
+  border-top: 4px solid var(--accent);
+}
+
+.strategy-box {
+  border-top: 4px solid var(--teal);
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.clean-list {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.clean-list li {
+  margin-bottom: 10px;
+}
+
+.site-footer {
+  background: var(--navy);
+  color: #e2e8f0;
+  padding: 20px 0;
+  margin-top: 40px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-center {
+  justify-content: center;
+  text-align: center;
+}

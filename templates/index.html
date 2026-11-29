@@ -1,0 +1,73 @@
+{% extends "base.html" %} {% block title %}Home{% endblock %} {% block content
+%}
+<section class="hero card">
+  <p class="eyebrow">Transnational History &amp; Contemporary Relevance</p>
+  <h1>
+    The Transnational Creation &amp; Distribution of <em>Noli</em> and
+    <em>El Fili</em>
+  </h1>
+</section>
+
+<section class="grid-2">
+  <article class="card">
+    <h2><em>Noli Me Tángere</em> (1887)</h2>
+    <p>
+      <strong>Writing &amp; Research:</strong> Drafted and refined across
+      Madrid, Paris, Germany, and neighboring European centers.
+    </p>
+    <p>
+      <strong>Printing &amp; Rescue:</strong> Printed in
+      <strong>Berlin</strong> via
+      <em>Berliner Buchdruckerei-Aktiengesellschaft</em>, financed with crucial
+      support from <strong>Maximo Viola</strong>.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2><em>El Filibusterismo</em> (1891)</h2>
+    <p>
+      <strong>Writing &amp; Research:</strong> Developed across European stops
+      including Brussels and Ghent amid mounting personal and financial trials.
+    </p>
+    <p>
+      <strong>Printing &amp; Rescue:</strong> Printed in
+      <strong>Ghent</strong> via <em>F. Meyer-Van Loo Press</em>, made possible
+      through <strong>Valentin Ventura</strong>'s financial assistance.
+    </p>
+  </article>
+</section>
+
+<section class="card">
+  <h2>Portal Modules</h2>
+  <div class="grid-4">
+    <a href="{{ url_for('network') }}" class="module-tile">
+      <h3>Transnational Network</h3>
+      <p>
+        Trace writing hubs, Berlin &amp; Ghent presses, financiers, and maritime
+        routes.
+      </p>
+    </a>
+    <a href="{{ url_for('censorship') }}" class="module-tile">
+      <h3>Censorship &amp; Smuggling</h3>
+      <p>
+        Examine Font's ban report, Terrero's inquiry, and covert shipping
+        corridors.
+      </p>
+    </a>
+    <a href="{{ url_for('archive') }}" class="module-tile">
+      <h3>Primary Source Archive</h3>
+      <p>
+        Review correspondence, financial rescue milestones, and publication
+        struggles.
+      </p>
+    </a>
+    <a href="{{ url_for('impact') }}" class="module-tile">
+      <h3>Impact &amp; Reception</h3>
+      <p>
+        Compare reactions from Spanish colonial authorities and the Propaganda
+        Movement.
+      </p>
+    </a>
+  </div>
+</section>
+{% endblock %}
